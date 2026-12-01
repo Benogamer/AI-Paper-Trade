@@ -41,7 +41,7 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           BUDGET_USD: "1000"
-          DRY_RUN: ${{ inputs.dry_run || '1' }}
+          DRY_RUN: ${{ inputs.dry_run || '0' }}
           FORCE_RUN: ${{ inputs.force_run || '0' }}
         run: python bot.py
 
