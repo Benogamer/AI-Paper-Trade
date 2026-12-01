@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "zeit": "2026-12-01T21:23:25+00:00",
+  "aktion": "BUY",
+  "symbol": "AMZN",
+  "betrag_usd": 100.0,
+  "grund": "KI: Attraktive Bewertung mit PEG von 0,56 und KGV von 21,2 bei zweistelligem Wachstum. Kurs notiert gesund ueber SMA50 und SMA200 mit moderatem RSI von 53,9.",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-01T21:23:25+00:00",
+  "aktion": "BUY",
+  "symbol": "V",
+  "betrag_usd": 100.0,
+  "grund": "KI: Herausragende Qualitaet mit ueber 50 % Nettomarge und 63,5 % ROE in intaktem Aufwaertstrend. Zukunftsgerichtetes KGV von 24,8 ist fuer diesen Burggraben fair.",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-01T21:23:25+00:00",
+  "aktion": "BUY",
+  "symbol": "CVX",
+  "betrag_usd": 100.0,
+  "grund": "KI: Sektordiversifikation in Energie: Geringe Verschuldung (D/E 16,8 %), guenstiges erwartetes KGV von 13,0 und PEG von 0,73 nach gesunder Konsolidierung ueber der 200-Tage-Linie.",
+  "dry_run": false
+ }
+]
