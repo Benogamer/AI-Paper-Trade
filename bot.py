@@ -363,21 +363,30 @@ def parse_json(text):
 def ask_gemini(api_key, payload):
     client = genai.Client(api_key=api_key)
     prompt = "Hier sind die heutigen Daten:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
-    for attempt in range(3):
-        try:
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=SYSTEM_PROMPT,
-                    temperature=0.3,
-                    response_mime_type="application/json",
-                ),
-            )
-            return parse_json(resp.text)
-        except Exception as e:
-            note(f"Gemini-Versuch {attempt + 1}/3 fehlgeschlagen: {e}")
-            time.sleep(5 * (attempt + 1))
+    models = [GEMINI_MODEL]
+    if "flash-lite" not in GEMINI_MODEL:
+        models.append("gemini-3.8-flash-lite")
+
+    for model_name in models:
+        for attempt in range(2):
+            try:
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        temperature=0.3,
+                        response_mime_type="application/json",
+                    ),
+                )
+                return parse_json(resp.text)
+            except Exception as e:
+                err_str = str(e)
+                note(f"Gemini ({model_name}) Versuch {attempt + 1}/2 fehlgeschlagen: {err_str}")
+                if "503" not in err_str and "429" not in err_str and attempt == 1:
+                    break
+                time.sleep(4 * (attempt + 1))
+        note(f"Wechsle nach {model_name} auf naechstes Fallback-Modell...")
     return None
 
 
