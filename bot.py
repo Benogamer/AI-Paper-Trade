@@ -363,11 +363,19 @@ def parse_json(text):
 def ask_gemini(api_key, payload):
     client = genai.Client(api_key=api_key)
     prompt = "Hier sind die heutigen Daten:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
-    models = [GEMINI_MODEL]
-    if "flash-lite" not in GEMINI_MODEL:
-        models.append("gemini-3.8-flash-lite")
 
-    for model_name in models:
+    # Verfuegbare Flash-Modelle dynamisch ermitteln + konfiguriertes Modell priorisieren
+    models = [GEMINI_MODEL]
+    try:
+        for m in client.models.list():
+            name = (m.name or "").replace("models/", "")
+            actions = getattr(m, "supported_actions", None) or []
+            if "flash" in name and "generateContent" in actions and name not in models:
+                models.append(name)
+    except Exception as e:
+        note(f"Modell-Liste konnte nicht geladen werden: {e}")
+
+    for model_name in models[:4]:
         for attempt in range(2):
             try:
                 resp = client.models.generate_content(
@@ -379,14 +387,15 @@ def ask_gemini(api_key, payload):
                         response_mime_type="application/json",
                     ),
                 )
+                note(f"Gemini erfolgreich mit Modell: {model_name}")
                 return parse_json(resp.text)
             except Exception as e:
                 err_str = str(e)
                 note(f"Gemini ({model_name}) Versuch {attempt + 1}/2 fehlgeschlagen: {err_str}")
-                if "503" not in err_str and "429" not in err_str and attempt == 1:
+                if "404" in err_str:
                     break
                 time.sleep(4 * (attempt + 1))
-        note(f"Wechsle nach {model_name} auf naechstes Fallback-Modell...")
+        note(f"Wechsle nach {model_name} auf naechstes Modell...")
     return None
 
 
