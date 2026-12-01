@@ -1,0 +1,57 @@
+name: Daily AI Paper Trade
+
+on:
+  schedule:
+    - cron: "0 16 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "1 = nur testen (keine Orders), 0 = echte Paper-Orders"
+        required: false
+        default: "1"
+        type: string
+      force_run:
+        description: "1 = auch bei geschlossener Boerse laufen, 0 = normal"
+        required: false
+        default: "1"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Abhaengigkeiten installieren
+        run: pip install -r requirements.txt
+
+      - name: Bot ausfuehren
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUDGET_USD: "1000"
+          DRY_RUN: ${{ inputs.dry_run || '1' }}
+          FORCE_RUN: ${{ inputs.force_run || '0' }}
+        run: python bot.py
+
+      - name: Logs und State ins Repository committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs/ state.json trade_log.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update paper trading logs & state ($(date -u +'%Y-%m-%d'))"
+            git pull --rebase origin main
+            git push
+          fi
