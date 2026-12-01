@@ -364,18 +364,14 @@ def ask_gemini(api_key, payload):
     client = genai.Client(api_key=api_key)
     prompt = "Hier sind die heutigen Daten:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
 
-    # Verfuegbare Flash-Modelle dynamisch ermitteln + konfiguriertes Modell priorisieren
-    models = [GEMINI_MODEL]
-    try:
-        for m in client.models.list():
-            name = (m.name or "").replace("models/", "")
-            actions = getattr(m, "supported_actions", None) or []
-            if "flash" in name and "generateContent" in actions and name not in models:
-                models.append(name)
-    except Exception as e:
-        note(f"Modell-Liste konnte nicht geladen werden: {e}")
+    # Nur deine freigeschalteten Textausgabemodelle aus dem Free-Tier
+    models = [GEMINI_MODEL, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash"]
+    unique_models = []
+    for m in models:
+        if m and m not in unique_models:
+            unique_models.append(m)
 
-    for model_name in models[:4]:
+    for model_name in unique_models:
         for attempt in range(2):
             try:
                 resp = client.models.generate_content(
@@ -392,10 +388,10 @@ def ask_gemini(api_key, payload):
             except Exception as e:
                 err_str = str(e)
                 note(f"Gemini ({model_name}) Versuch {attempt + 1}/2 fehlgeschlagen: {err_str}")
-                if "404" in err_str:
+                if "404" in err_str or "limit: 0" in err_str:
                     break
-                time.sleep(4 * (attempt + 1))
-        note(f"Wechsle nach {model_name} auf naechstes Modell...")
+                time.sleep(5 * (attempt + 1))
+        note(f"Wechsle nach {model_name} auf naechstes Text-Modell...")
     return None
 
 
