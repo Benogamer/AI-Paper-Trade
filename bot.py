@@ -68,7 +68,7 @@ SHORTLIST_SIZE = 20
 
 DRY_RUN = os.environ.get("DRY_RUN", "0") == "1"
 FORCE_RUN = os.environ.get("FORCE_RUN", "0") == "1"
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 DATA_FEED = DataFeed.SIP if os.environ.get("DATA_FEED", "iex").lower() == "sip" else DataFeed.IEX
 
 ROOT = Path(__file__).resolve().parent
