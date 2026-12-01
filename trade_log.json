@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "zeit": "2026-12-01T20:45:07+00:00",
+  "aktion": "BUY",
+  "symbol": "AMZN",
+  "betrag_usd": 100.0,
+  "grund": "KI: Sehr attraktives PEG von 0,56 bei KGV 21,1 und 12,1 % Umsatzwachstum. Solider Aufwaertstrend oberhalb von SMA50 und SMA200 bei moderatem RSI von 52,9.",
+  "dry_run": true
+ },
+ {
+  "zeit": "2026-12-01T20:45:07+00:00",
+  "aktion": "BUY",
+  "symbol": "V",
+  "betrag_usd": 100.0,
+  "grund": "KI: Exzellente Qualitaetsmetriken mit 51,2 % Gewinnmarge und 63,5 % ROE. Intakter technischer Trend ueber den gleitenden Durchschnitten und stetiges zweistelliges Wachstum.",
+  "dry_run": true
+ },
+ {
+  "zeit": "2026-12-01T20:45:07+00:00",
+  "aktion": "BUY",
+  "symbol": "LLY",
+  "betrag_usd": 100.0,
+  "grund": "KI: Herausragendes Umsatzwachstum von 38,6 % und hohe operative Rentabilitaet bei moderatem PEG von 1,25. Trend stabil ueber SMA50/200 mit positiven Zulassungsnachrichten.",
+  "dry_run": true
+ }
+]
