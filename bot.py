@@ -460,6 +460,7 @@ def write_logs(today, equity, cash, positions, market_view, decisions):
         eq.write_text("datum,depotwert,cash,positionen\n", encoding="utf-8")
     with eq.open("a", encoding="utf-8") as f:
         f.write(f"{today},{equity:.2f},{cash:.2f},{len(positions)}\n")
+```[cite: 2]
 
 
 # ----------------------------------------------------------------------------
@@ -681,3 +682,8 @@ if __name__ == "__main__":
     except Exception as exc:  # Fehler sichtbar im Actions-Log, aber nie mit halbem Zustand weitermachen
         print(f"FEHLER: {exc}", file=sys.stderr)
         raise
+
+setInterval(() => {
+  loadEquity();
+  loadTrades();
+}, 300000); // alle 5 Minuten (300.000 ms) neu laden
