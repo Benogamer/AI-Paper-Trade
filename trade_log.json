@@ -22,5 +22,29 @@
   "betrag_usd": 100.0,
   "grund": "KI: Sektordiversifikation in Energie: Geringe Verschuldung (D/E 16,8 %), guenstiges erwartetes KGV von 13,0 und PEG von 0,73 nach gesunder Konsolidierung ueber der 200-Tage-Linie.",
   "dry_run": false
+ },
+ {
+  "zeit": "2026-12-02T17:26:12+00:00",
+  "aktion": "BUY",
+  "symbol": "LLY",
+  "betrag_usd": 100.0,
+  "grund": "KI: Starkes Wachstum (38,6 % Umsatzplus) bei fairem PEG (1,25) und hoher Marge (31,9 %); Trend intakt bei gesundem RSI (58,9), ergaenzt Healthcare.",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-02T17:26:12+00:00",
+  "aktion": "BUY",
+  "symbol": "UNP",
+  "betrag_usd": 100.0,
+  "grund": "KI: Qualitaetswert aus dem Sektor Industrials mit 28,9 % Marge, 15,3 % Umsatzwachstum, moderatem erwarteten KGV (21,1) und sauberem Trend (RSI 57,5).",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-02T17:26:13+00:00",
+  "aktion": "BUY",
+  "symbol": "DUK",
+  "betrag_usd": 100.0,
+  "grund": "KI: Defensive Ergaenzung im Sektor Utilities mit niedriger Volatilitaet (18,8 %), vernuenftiger Bewertung (erwartetes KGV 18,3; PEG 1,33) und stabilem Aufwaertstrend.",
+  "dry_run": false
  }
 ]
