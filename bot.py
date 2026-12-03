@@ -3,20 +3,20 @@
 bot.py - KI-gesteuerter Paper-Trading-Bot (Alpaca Paper + Gemini)
 
 Ablauf (einmal pro Tag):
-  1. Depot + Markt laden (Alpaca)
-  2. Harte Risikoregeln anwenden (Stop-Loss, Teil-Gewinnmitnahme) - unabhaengig von der KI
-  3. Kandidaten sammeln (Basis-Universum + Most Actives + Top-Gewinner), Kennzahlen berechnen
-  4. Fundamentaldaten (yfinance) + News (Alpaca) fuer die Shortlist holen
-  5. Gemini entscheidet: kaufen / verkaufen / halten, Betrag, Begruendung
-  6. Code-Sicherheitsnetz prueft jede Entscheidung (Positionsgroesse, Sektor-Limit, Cash-Reserve)
-  7. Orders senden (nur Paper!) und Log schreiben (logs/YYYY-MM-DD.md, trade_log.json, equity.csv)
+1. Depot + Markt laden (Alpaca)
+2. Harte Risikoregeln anwenden (Stop-Loss, Teil-Gewinnmitnahme) - unabhaengig von der KI
+3. Kandidaten sammeln (Basis-Universum + Most Actives + Top-Gewinner), Kennzahlen berechnen
+4. Fundamentaldaten (yfinance) + News (Alpaca) fuer die Shortlist holen
+5. Gemini entscheidet: kaufen / verkaufen / halten, Betrag, Begruendung
+6. Code-Sicherheitsnetz prueft jede Entscheidung (Positionsgroesse, Sektor-Limit, Cash-Reserve)
+7. Orders senden (nur Paper!) und Log schreiben (logs/YYYY-MM-DD.md, trade_log.json, equity.csv)
 
 Benoetigte Secrets / Umgebungsvariablen:
   ALPACA_API_KEY, ALPACA_SECRET_KEY, GEMINI_API_KEY
 
 Optionale Umgebungsvariablen:
   BUDGET_USD (1000), DRY_RUN (1 = nichts handeln), FORCE_RUN (1 = auch bei geschlossener Boerse),
-  GEMINI_MODEL (gemini-2.5-flash), DATA_FEED (iex | sip)
+  GEMINI_MODEL (gemini-3.8-flash), DATA_FEED (iex | sip)
 """
 
 import json
@@ -671,8 +671,12 @@ def main():
     if not TRADES:
         note("Heute keine Orders.")
 
+    invested_after = sum(p["value"] for p in positions.values())
+    virtual_equity = round(BUDGET_USD + unrealized, 2)
+    virtual_cash = round(max(0.0, virtual_equity - invested_after), 2)
+
     save_state(state)
-    write_logs(today, equity, account_cash, positions, market_view, decisions)
+    write_logs(today, virtual_equity, virtual_cash, positions, market_view, decisions)
 
 
 if __name__ == "__main__":
@@ -681,8 +685,3 @@ if __name__ == "__main__":
     except Exception as exc:  # Fehler sichtbar im Actions-Log, aber nie mit halbem Zustand weitermachen
         print(f"FEHLER: {exc}", file=sys.stderr)
         raise
-
-setInterval(() => {
-  loadEquity();
-  loadTrades();
-}, 300000); // alle 5 Minuten (300.000 ms) neu laden
