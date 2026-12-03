@@ -324,7 +324,7 @@ Strategie:
 - Ziel: langfristig profitables, breit diversifiziertes Portfolio mit kontrolliertem Risiko.
   Bevorzuge Qualitaet zu angemessenem Preis in intaktem Trend; jage keinen ueberhitzten Werten hinterher
   (z. B. RSI > 75 oder extrem hohe Bewertung ohne Wachstum).
-- Diversifikation: ca. 8-12 Positionen, mehrere Sektoren, nicht nur USA (ETFs sind erlaubt),
+- Diversifikation: ca. 8-12 Positionen, mehrere Sektoren, nicht nur USA oder KI (Keine ETFs),
   Richtwert ca. 100 pro Kauf, hoechstens 15 % des Budgets pro Aktie, hoechstens 30 % pro Sektor.
 - Du musst NICHT jeden Tag handeln. "Nichts tun" ist eine gute Entscheidung, wenn nichts ueberzeugt.
 - Gewinnmitnahme: Ab +25 % Gewinn ("gewinnziel_erreicht_pruefen" = true) MUSST du fuer diese Position
