@@ -460,7 +460,6 @@ def write_logs(today, equity, cash, positions, market_view, decisions):
         eq.write_text("datum,depotwert,cash,positionen\n", encoding="utf-8")
     with eq.open("a", encoding="utf-8") as f:
         f.write(f"{today},{equity:.2f},{cash:.2f},{len(positions)}\n")
-```[cite: 2]
 
 
 # ----------------------------------------------------------------------------
