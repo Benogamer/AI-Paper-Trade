@@ -8,12 +8,12 @@ on:
       dry_run:
         description: "1 = nur testen (keine Orders), 0 = echte Paper-Orders"
         required: false
-        default: "1"
+        default: "0"
         type: string
       force_run:
         description: "1 = auch bei geschlossener Boerse laufen, 0 = normal"
         required: false
-        default: "1"
+        default: "0"
         type: string
 
 permissions:
