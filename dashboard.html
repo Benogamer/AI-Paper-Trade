@@ -221,6 +221,31 @@
     .muted { color: var(--muted); }
     td:last-child { color: #cbd8ee; line-height: 1.5; min-width: 260px; }
 
+    /* Aktienname & Sektor oberhalb der Kurzfassung */
+    .stock-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .stock-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .sector-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      background: rgba(125, 211, 252, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+    }
+
     ::-webkit-scrollbar { height: 8px; width: 8px; }
     ::-webkit-scrollbar-thumb { background: rgba(125, 211, 252, 0.25); border-radius: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -299,6 +324,57 @@
   </div>
 
   <script>
+    const STOCK_META = {
+      AAPL:  { name: "Apple Inc.", sector: "Technology" },
+      MSFT:  { name: "Microsoft Corp.", sector: "Technology" },
+      NVDA:  { name: "NVIDIA Corp.", sector: "Technology" },
+      AVGO:  { name: "Broadcom Inc.", sector: "Technology" },
+      GOOGL: { name: "Alphabet Inc.", sector: "Communication Services" },
+      META:  { name: "Meta Platforms Inc.", sector: "Communication Services" },
+      NFLX:  { name: "Netflix Inc.", sector: "Communication Services" },
+      AMZN:  { name: "Amazon.com Inc.", sector: "Consumer Cyclical" },
+      TSLA:  { name: "Tesla Inc.", sector: "Consumer Cyclical" },
+      HD:    { name: "Home Depot Inc.", sector: "Consumer Cyclical" },
+      MCD:   { name: "McDonald's Corp.", sector: "Consumer Cyclical" },
+      WMT:   { name: "Walmart Inc.", sector: "Consumer Defensive" },
+      COST:  { name: "Costco Wholesale Corp.", sector: "Consumer Defensive" },
+      PG:    { name: "Procter & Gamble Co.", sector: "Consumer Defensive" },
+      KO:    { name: "Coca-Cola Co.", sector: "Consumer Defensive" },
+      PEP:   { name: "PepsiCo Inc.", sector: "Consumer Defensive" },
+      LLY:   { name: "Eli Lilly and Co.", sector: "Healthcare" },
+      JNJ:   { name: "Johnson & Johnson", sector: "Healthcare" },
+      UNH:   { name: "UnitedHealth Group", sector: "Healthcare" },
+      ABBV:  { name: "AbbVie Inc.", sector: "Healthcare" },
+      MRK:   { name: "Merck & Co. Inc.", sector: "Healthcare" },
+      JPM:   { name: "JPMorgan Chase & Co.", sector: "Financial Services" },
+      V:     { name: "Visa Inc.", sector: "Financial Services" },
+      MA:    { name: "Mastercard Inc.", sector: "Financial Services" },
+      GS:    { name: "Goldman Sachs Group", sector: "Financial Services" },
+      XOM:   { name: "Exxon Mobil Corp.", sector: "Energy" },
+      CVX:   { name: "Chevron Corp.", sector: "Energy" },
+      CAT:   { name: "Caterpillar Inc.", sector: "Industrials" },
+      GE:    { name: "GE Aerospace", sector: "Industrials" },
+      HON:   { name: "Honeywell International", sector: "Industrials" },
+      UNP:   { name: "Union Pacific Corp.", sector: "Industrials" },
+      NEE:   { name: "NextEra Energy Inc.", sector: "Utilities" },
+      DUK:   { name: "Duke Energy Corp.", sector: "Utilities" },
+      LIN:   { name: "Linde plc", sector: "Basic Materials" },
+      PLD:   { name: "Prologis Inc.", sector: "Real Estate" },
+      EFA:   { name: "iShares MSCI EAFE ETF", sector: "ETF-International" },
+      EEM:   { name: "iShares MSCI Emerging Markets ETF", sector: "ETF-International" },
+      VGK:   { name: "Vanguard FTSE Europe ETF", sector: "ETF-International" },
+      EWJ:   { name: "iShares MSCI Japan ETF", sector: "ETF-International" },
+      GLD:   { name: "SPDR Gold Shares", sector: "ETF-Gold" }
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function setTrend(cardId, isPositive) {
       const el = document.getElementById(cardId);
       el.classList.remove("pos", "neg");
@@ -397,16 +473,28 @@
         return;
       }
       tbody.innerHTML = trades.slice().reverse().map(t => {
+        const sym = (t.symbol || "-").toUpperCase();
+        const meta = STOCK_META[sym] || {};
+        const companyName = t.name || meta.name || sym;
+        const sectorName = t.sektor || meta.sector || "Sonstiges";
+
         const isBuy = (t.aktion || "").toUpperCase() === "BUY";
         const scope = isBuy
           ? `${Number(t.betrag_usd || 0).toFixed(2)} $`
           : `${Math.round((t.anteil || 0) * 100)} %`;
+
         return `<tr>
-          <td class="muted">${t.zeit || "-"}</td>
-          <td class="${isBuy ? "tag-buy" : "tag-sell"}">${t.aktion || "-"}</td>
-          <td><strong>${t.symbol || "-"}</strong></td>
-          <td>${scope}</td>
-          <td>${t.grund || "-"}</td>
+          <td class="muted">${escapeHtml(t.zeit || "-")}</td>
+          <td class="${isBuy ? "tag-buy" : "tag-sell"}">${escapeHtml(t.aktion || "-")}</td>
+          <td><strong>${escapeHtml(sym)}</strong></td>
+          <td>${escapeHtml(scope)}</td>
+          <td>
+            <div class="stock-meta">
+              <span class="stock-name">${escapeHtml(companyName)}</span>
+              <span class="sector-pill">${escapeHtml(sectorName)}</span>
+            </div>
+            <div>${escapeHtml(t.grund || "-")}</div>
+          </td>
         </tr>`;
       }).join("");
     }
