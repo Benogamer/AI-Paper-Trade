@@ -46,5 +46,21 @@
   "betrag_usd": 100.0,
   "grund": "KI: Defensive Ergaenzung im Sektor Utilities mit niedriger Volatilitaet (18,8 %), vernuenftiger Bewertung (erwartetes KGV 18,3; PEG 1,33) und stabilem Aufwaertstrend.",
   "dry_run": false
+ },
+ {
+  "zeit": "2026-12-04T16:43:48+00:00",
+  "aktion": "BUY",
+  "symbol": "MSFT",
+  "betrag_usd": 100.0,
+  "grund": "KI: Überverkaufter Zustand (RSI 28,1) bei sehr hoher Qualität (Marge 41,2 %, Erwartetes KGV 18,7); hervorragende Einstiegschance im Tech-Sektor.",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-04T16:43:48+00:00",
+  "aktion": "BUY",
+  "symbol": "META",
+  "betrag_usd": 100.0,
+  "grund": "KI: Sehr gutes Wachstum (26,1 %) bei moderatem KGV (21,7) und PEG (1,38); schließt die Lücke im Kommunikationssektor.",
+  "dry_run": false
  }
 ]
