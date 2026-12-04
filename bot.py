@@ -597,13 +597,16 @@ def main():
     # --- 3) KI-Entscheidung ---
     result = ask_gemini(gem_key, {"datum": today, "depot": portfolio, "kandidaten": candidates})
     market_view, decisions = "", []
-    if result:
+    if isinstance(result, dict):
         market_view = str(result.get("marktlage", ""))
-        decisions = [d for d in result.get("entscheidungen", []) if isinstance(d, dict)]
+        raw_decisions = result.get("entscheidungen", [])
+        if isinstance(raw_decisions, list):
+            decisions = [d for d in raw_decisions if isinstance(d, dict)]
+    elif isinstance(result, list):
+        decisions = [d for d in result if isinstance(d, dict)]
+        note("Gemini lieferte direkt eine Liste statt eines Objekts - Entscheidungen uebernommen.")
     else:
         note("Keine KI-Antwort - heute nur Risikoregeln, keine neuen Kaeufe.")
-
-    allowed = set(shortlist)
 
     # --- 4) KI-Verkaeufe (zuerst, schafft Cash) ---
     for d in decisions:
