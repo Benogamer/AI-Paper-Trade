@@ -603,11 +603,16 @@ def main():
         if isinstance(raw_decisions, list):
             decisions = [d for d in raw_decisions if isinstance(d, dict)]
     elif isinstance(result, list):
-        decisions = [d for d in result if isinstance(d, dict)]
-        note("Gemini lieferte direkt eine Liste statt eines Objekts - Entscheidungen uebernommen.")
+        if len(result) == 1 and isinstance(result[0], dict) and "entscheidungen" in result[0]:
+            market_view = str(result[0].get("marktlage", ""))
+            decisions = [d for d in result[0].get("entscheidungen", []) if isinstance(d, dict)]
+        else:
+            decisions = [d for d in result if isinstance(d, dict)]
+            note("Gemini lieferte direkt eine Liste statt eines Objekts - Entscheidungen uebernommen.")
     else:
         note("Keine KI-Antwort - heute nur Risikoregeln, keine neuen Kaeufe.")
 
+    allowed = set(shortlist)
     # --- 4) KI-Verkaeufe (zuerst, schafft Cash) ---
     for d in decisions:
         if str(d.get("aktion", "")).upper() != "SELL":
