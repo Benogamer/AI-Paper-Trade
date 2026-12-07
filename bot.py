@@ -364,36 +364,40 @@ def ask_gemini(api_key, payload):
     client = genai.Client(api_key=api_key)
     prompt = "Hier sind die heutigen Daten:\n" + json.dumps(payload, ensure_ascii=False, indent=1)
 
-    # Nur deine freigeschalteten Textausgabemodelle aus dem Free-Tier
-    models = [GEMINI_MODEL, "gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash"]
-    unique_models = []
-    for m in models:
-        if m and m not in unique_models:
-            unique_models.append(m)
+    candidates = [
+        GEMINI_MODEL,
+        "gemini-3.8-flash",
+        "gemini-4-hydrogen",
+        "gemini-3.6-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-4-carbon",
+        "gemini-4-argon",
+    ]
+    models = []
+    for m in candidates:
+        if m and m not in models:
+            models.append(m)
+        if len(models) == 5:
+            break
 
-    for model_name in unique_models:
-        for attempt in range(2):
-            try:
-                resp = client.models.generate_content(
-                    model=model_name,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        system_instruction=SYSTEM_PROMPT,
-                        temperature=0.3,
-                        response_mime_type="application/json",
-                    ),
-                )
-                note(f"Gemini erfolgreich mit Modell: {model_name}")
-                return parse_json(resp.text)
-            except Exception as e:
-                err_str = str(e)
-                note(f"Gemini ({model_name}) Versuch {attempt + 1}/2 fehlgeschlagen: {err_str}")
-                if "404" in err_str or "limit: 0" in err_str:
-                    break
-                time.sleep(5 * (attempt + 1))
-        note(f"Wechsle nach {model_name} auf naechstes Text-Modell...")
+    for idx, model_name in enumerate(models, start=1):
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT,
+                    temperature=0.3,
+                    response_mime_type="application/json",
+                ),
+            )
+            note(f"Gemini erfolgreich mit Modell ({idx}/{len(models)}): {model_name}")
+            return parse_json(resp.text)
+        except Exception as e:
+            note(f"Gemini ({model_name}) Versuch {idx}/{len(models)} fehlgeschlagen: {e}")
+            if idx < len(models):
+                time.sleep(2)
     return None
-
 
 # ----------------------------------------------------------------------------
 # Orders
