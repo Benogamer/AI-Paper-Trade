@@ -62,5 +62,13 @@
   "betrag_usd": 100.0,
   "grund": "KI: Sehr gutes Wachstum (26,1 %) bei moderatem KGV (21,7) und PEG (1,38); schließt die Lücke im Kommunikationssektor.",
   "dry_run": false
+ },
+ {
+  "zeit": "2026-12-08T20:20:09+00:00",
+  "aktion": "BUY",
+  "symbol": "LIN",
+  "betrag_usd": 99.0,
+  "grund": "KI: Solider Qualitaetswert (19,3 % Gewinnmarge, niedrige Volatilitaet von 19,5 %) in intaktem Aufwaertstrend ueber SMA50 und SMA200 bei neutralem RSI (51,6) und angemessenem erwartetem KGV (26,5); erschliesst zudem mit Basic Materials einen neunten Sektor.",
+  "dry_run": false
  }
 ]
