@@ -70,5 +70,29 @@
   "betrag_usd": 99.0,
   "grund": "KI: Solider Qualitaetswert (19,3 % Gewinnmarge, niedrige Volatilitaet von 19,5 %) in intaktem Aufwaertstrend ueber SMA50 und SMA200 bei neutralem RSI (51,6) und angemessenem erwartetem KGV (26,5); erschliesst zudem mit Basic Materials einen neunten Sektor.",
   "dry_run": false
+ },
+ {
+  "zeit": "2026-12-17T20:23:17+00:00",
+  "aktion": "SELL",
+  "symbol": "CVX",
+  "anteil": 1.0,
+  "grund": "Stop-Loss (-8.7 %)",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-17T20:23:17+00:00",
+  "aktion": "SELL",
+  "symbol": "UNP",
+  "anteil": 1.0,
+  "grund": "Stop-Loss (-8.2 %)",
+  "dry_run": false
+ },
+ {
+  "zeit": "2026-12-17T20:24:54+00:00",
+  "aktion": "BUY",
+  "symbol": "PG",
+  "betrag_usd": 100.0,
+  "grund": "KI: Etabliert den defensiven Konsumsektor im Depot. Solider Aufwaertstrend ueber SMA50/SMA200, moderater RSI (51.5), niedrige Volatilitaet (14.2 %) und positive Analystenstimmen.",
+  "dry_run": false
  }
 ]
